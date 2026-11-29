@@ -1,0 +1,17 @@
+# cook your dish here
+
+import re
+from collections import Counter
+
+s1 = input()
+s2 = input()
+
+# Extract words and convert them to lowercase
+words1 = re.findall(r'[a-zA-Z]+', s1.lower())
+words2 = re.findall(r'[a-zA-Z]+', s2.lower())
+
+# Compare word frequencies
+if Counter(words1) == Counter(words2):
+    print("The sentences are anagrams.")
+else:
+    print("The sentences are not anagrams.")
