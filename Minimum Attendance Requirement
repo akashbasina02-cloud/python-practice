@@ -1,0 +1,14 @@
+
+t = int(input())
+
+for _ in range(t):
+    n = int(input())
+    b = input()
+
+    present = b.count('1')
+    remaining = 120 - n
+
+    if present + remaining >= 90:
+        print("YES")
+    else:
+        print("NO")
