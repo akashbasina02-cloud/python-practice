@@ -1,0 +1,16 @@
+
+t = int(input())
+
+for _ in range(t):
+    s = input()
+
+    count = 0
+
+    for i in s:
+        if i == 'B':
+            count += 2
+
+        elif i in "ADOPQR":
+            count += 1
+
+    print(count)
