@@ -1,0 +1,42 @@
+
+import heapq
+
+class Solution:
+    def shortestPath(self, adj, src, dest):
+        V = len(adj)
+
+        dist = [float('inf')] * (V + 1)
+        dist[dest] = 0
+
+        pq = [(0, dest)]
+
+        # Dijkstra's algorithm
+        while pq:
+            d, u = heapq.heappop(pq)
+
+            if d > dist[u]:
+                continue
+
+            for v, w in adj[u - 1]:
+                new_dist = d + w
+
+                if new_dist < dist[v]:
+                    dist[v] = new_dist
+                    heapq.heappush(pq, (new_dist, v))
+
+        # No path exists
+        if dist[src] == float('inf'):
+            return [-1]
+
+        # Construct lexicographically smallest path
+        path = [src]
+        u = src
+
+        while u != dest:
+            for v, w in sorted(adj[u - 1]):
+                if dist[u] == w + dist[v]:
+                    path.append(v)
+                    u = v
+                    break
+
+        return path
