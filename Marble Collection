@@ -1,0 +1,17 @@
+
+t = int(input())
+
+for _ in range(t):
+    n = int(input())
+    a = list(map(int, input().split()))
+
+    minimum = min(a)
+    index = a.index(minimum)
+
+    total = minimum
+
+    for i in range(n):
+        if i != index:
+            total += min(a[i], 2 * minimum)
+
+    print(total)
