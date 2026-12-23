@@ -1,0 +1,16 @@
+
+class Solution:
+    def largestPermutation(self, arr):
+        result = []
+
+        for num in arr:
+            if not result:
+                result.append(num)
+
+            elif num >= result[0]:
+                result.insert(0, num)
+
+            else:
+                result.append(num)
+
+        return result
