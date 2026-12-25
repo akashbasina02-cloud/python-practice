@@ -1,0 +1,29 @@
+
+class Solution:
+    def findNthTerm(self, n, arr):
+        MOD = 10**9 + 7
+        k = len(arr)
+
+        if n < k:
+            return arr[n] % MOD
+
+        seq = [x % MOD for x in arr]
+
+        product = 1
+        for x in seq:
+            product = (product * x) % MOD
+
+        for i in range(k, n + 1):
+
+            seq.append(product)
+
+            if i == n:
+                break
+
+            old = seq[i - k]
+            inverse = pow(old, MOD - 2, MOD)
+
+            product = (product * inverse) % MOD
+            product = (product * product) % MOD
+
+        return seq[n]
