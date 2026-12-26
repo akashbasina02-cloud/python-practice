@@ -1,0 +1,10 @@
+# cook your dish here
+
+T = int(input())
+
+for _ in range(T):
+    N, M = map(int, input().split())
+
+    ans = ((N + 1) // 2) * ((M + 1) // 2)
+
+    print(ans)
