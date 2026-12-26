@@ -1,0 +1,68 @@
+
+class Solution:
+    def minDeques(self, arr):
+        n = len(arr)
+
+        # Convert elements into sorted ranks
+        sorted_arr = sorted(arr)
+        rank = {v: i + 1 for i, v in enumerate(sorted_arr)}
+
+        # Fenwick Tree
+        bit = [0] * (n + 1)
+
+        def update(i):
+            while i <= n:
+                bit[i] += 1
+                i += i & -i
+
+        def query(i):
+            s = 0
+            while i > 0:
+                s += bit[i]
+                i -= i & -i
+            return s
+
+        # Find the position of the k-th inserted element
+        def kth(k):
+            idx = 0
+            step = 1 << (n.bit_length() - 1)
+
+            while step:
+                nxt = idx + step
+                if nxt <= n and bit[nxt] < k:
+                    idx = nxt
+                    k -= bit[nxt]
+                step >>= 1
+
+            return idx + 1
+
+        intervals = []
+        seen = 0
+
+        for x in arr:
+            r = rank[x]
+
+            smaller = query(r - 1)
+
+            # Both a smaller and a greater previous element exist
+            if smaller > 0 and smaller < seen:
+                left = kth(smaller)
+                right = kth(smaller + 1)
+
+                intervals.append((left, right - 1))
+
+            update(r)
+            seen += 1
+
+        # Greedy: select minimum boundaries
+        intervals.sort(key=lambda x: x[1])
+
+        cuts = 0
+        last = 0
+
+        for left, right in intervals:
+            if last < left:
+                cuts += 1
+                last = right
+
+        return cuts + 1
