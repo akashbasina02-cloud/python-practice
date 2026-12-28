@@ -1,0 +1,34 @@
+
+class Solution:
+    def minLights(self, lights: list[int]) -> int:
+        n = len(lights)
+
+        far = [-1] * n
+
+        # Store the rightmost position covered
+        # by each existing bulb's interval
+        for i in range(n):
+            if lights[i] > 0:
+                left = max(0, i - lights[i])
+                right = min(n - 1, i + lights[i])
+
+                far[left] = max(far[left], right)
+
+        count = 0
+        reach = -1
+
+        # Check every road position
+        for i in range(n):
+
+            reach = max(reach, far[i])
+
+            # If current position is not illuminated
+            if i > reach:
+
+                # Install a bulb as far right as possible
+                pos = min(i + 1, n - 1)
+
+                count += 1
+                reach = pos + 1
+
+        return count
