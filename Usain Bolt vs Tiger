@@ -1,0 +1,12 @@
+t = int(input())
+
+for _ in range(t):
+    finish, distance, acceleration, boltSpeed = map(int, input().split())
+
+    tiger_distance = acceleration * finish * finish
+    bolt_distance = 2 * boltSpeed * boltSpeed * (distance + finish)
+
+    if tiger_distance < bolt_distance:
+        print("Bolt")
+    else:
+        print("Tiger")
