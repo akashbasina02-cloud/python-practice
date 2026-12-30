@@ -1,0 +1,38 @@
+
+class Solution:
+    def minTime(self, arr):
+        arr.sort()
+
+        n = len(arr)
+
+        if n == 1:
+            return arr[0]
+
+        if n == 2:
+            return arr[1]
+
+        if n == 3:
+            return arr[0] + arr[1] + arr[2]
+
+        total = 0
+
+        while n > 3:
+
+            # Strategy 1
+            option1 = arr[0] + 2 * arr[1] + arr[n - 1]
+
+            # Strategy 2
+            option2 = 2 * arr[0] + arr[n - 2] + arr[n - 1]
+
+            total += min(option1, option2)
+
+            n -= 2
+
+        # Remaining people
+        if n == 3:
+            total += arr[0] + arr[1] + arr[2]
+
+        elif n == 2:
+            total += arr[1]
+
+        return total
