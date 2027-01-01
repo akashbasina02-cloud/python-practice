@@ -5,6 +5,8 @@ import subprocess
 import sys
 import typing
 import unittest
+import math
+import random
 
 ROOT = Path(__file__).resolve().parent
 
@@ -65,6 +67,54 @@ class RepresentativeExercises(unittest.TestCase):
         self.assertEqual(obj.findCenter([[1, 2], [2, 3], [4, 2]]), 2)
         self.assertEqual(obj.findCenter([[5, 1], [2, 5], [5, 3]]), 5)
         self.assertEqual(obj.findCenter([[2, 4], [3, 4]]), 4)
+
+
+    def test_factorial(self):
+        for n in (0, 1, 5, 25):
+            self.assertEqual(int(run_script("Factorial of a Given Number", f"{n}\n")), math.factorial(n))
+
+    def test_fibonacci(self):
+        for n in (1, 2, 10):
+            seq = []
+            a,b = 0,1
+            for _ in range(n):
+                seq.append(a)
+                a,b = b,a+b
+            actual = run_script("Fibonacci Series", f"{n}\n").split(":")[-1].split()
+            self.assertEqual(list(map(int,actual)),seq)
+
+    def test_filtered_palindrome(self):
+        self.assertEqual(run_script("Palindrome Check", "3\n5 9\n1 9 2 9 1\n3 9\n1 2 3\n2 9\n9 9\n"), "Yes\nNo\nYes")
+
+    def test_stack_underflow(self):
+        self.assertEqual(run_script("Valid Stack Operations", "4\n4\n1 1 0 0\n2\n0 1\n3\n1 0 0\n2\n1 1\n"), "Valid\nInvalid\nInvalid\nValid")
+
+    def test_array_partition(self):
+        obj=solution("Array Partition", List=typing.List)
+        self.assertEqual(obj.arrayPairSum([1,4,3,2]),4)
+        self.assertEqual(obj.arrayPairSum([-9,-3,-2,-1]),-11)
+
+    def test_climbing_stairs_dp(self):
+        obj=solution("Climbing Stairs II", List=typing.List)
+        # Independent exhaustive enumerator for small valid inputs.
+        def brute(costs, i=0):
+            if i==len(costs):
+                return 0
+            return min(costs[i+j-1]+j*j+brute(costs,i+j)
+                       for j in (1,2,3) if i+j<=len(costs))
+        rng=random.Random(32)
+        for n in range(1,8):
+            costs=[rng.randrange(1,20) for _ in range(n)]
+            self.assertEqual(obj.climbStairs(n,costs), brute(costs))
+
+    def test_longest_common_substring_differential(self):
+        obj=solution("Longest Common Substring")
+        rng=random.Random(53)
+        for _ in range(35):
+            a="".join(rng.choices("abc",k=rng.randrange(8)))
+            b="".join(rng.choices("abc",k=rng.randrange(8)))
+            expected=max((j-i for i in range(len(a)+1) for j in range(i,len(a)+1) if a[i:j] in b),default=0)
+            self.assertEqual(obj.longCommSubstr(a,b),expected)
 
 
 if __name__ == "__main__":

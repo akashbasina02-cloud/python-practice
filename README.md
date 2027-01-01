@@ -1,6 +1,6 @@
 # Python Practice
 
-<p align="center"><a href="#reproducible-validation"><img src="readme-overview.svg" width="100%" alt="PYTHON PRACTICE: 403 Learning files; 07 Tested files; 07 Test groups"/></a></p>
+<p align="center"><a href="#reproducible-validation"><img src="readme-overview.svg" width="100%" alt="PYTHON PRACTICE: 403 Learning files; 14 Tested files; 14 Test groups"/></a></p>
 
 [![Try: Quick start](https://img.shields.io/badge/Try-Quick%20start-16A085?style=for-the-badge)](#reproducible-validation) [![Inspect: View validation](https://img.shields.io/badge/Inspect-View%20validation-7C3AED?style=for-the-badge)](verify_practice.py) [![CI: Verified run](https://img.shields.io/badge/CI-Verified%20run-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/python-practice/actions/runs/53114659350)
 
@@ -12,6 +12,8 @@
 A practice archive of standalone exercises and online-judge-style solution snippets, from Python foundations through arrays, strings, graphs and trees. The count is source/exercise files, not a verified solved-problem count.
 
 ## Learning map
+
+[Browse every original exercise in the complete alphabetical index](EXERCISE_INDEX.md). The historical archive paths stay unchanged.
 
 | Topic | Representative exercises |
 |---|---|
@@ -27,9 +29,21 @@ A practice archive of standalone exercises and online-judge-style solution snipp
 python3 verify_practice.py
 ```
 
-The standard-library test runner exercises seven existing files without renaming or modifying them: greeting, parity, primes, lowercase vowel counting, reverse words, majority element, and star graph center. It runs standalone programs as subprocesses, then supplies the expected judge context for the three class snippets. Tests include boundary and negative inputs where applicable, and cover only each exercise's intended input contract.
+The standard-library test runner exercises fourteen existing files without renaming or modifying them: greeting, parity, primes, lowercase vowel counting, reverse words, majority element, and star graph center. It runs standalone programs as subprocesses, then supplies the expected judge context for the class snippets. Additional tests cover factorial, Fibonacci, filtered palindrome, stack underflow, array pairing, stair-cost dynamic programming and longest common substring. Two DP tests compare outputs against independent exhaustive reference implementations with deterministic inputs. Tests include boundary and negative inputs where applicable, and cover only each exercise's intended input contract.
 
-The seven test groups were run against the original checked-in exercises. This is a representative smoke check, not a claim that the full 403-file archive is correct. No packages or account credentials are needed.
+The fourteen test groups were run against the original checked-in exercises. This is a representative smoke check, not a claim that the full 403-file archive is correct. No packages or account credentials are needed.
+
+### Algorithm notes for the newly verified subset
+
+| Exercise | Time | Extra space (excluding input/output) |
+| --- | --- | --- |
+| Factorial | O(n) multiplications | O(1) variables; big-integer storage grows |
+| Fibonacci series | O(n) additions | O(1) variables; big-integer storage grows |
+| Filtered palindrome | O(n) | O(n) |
+| Valid stack operations | O(n) | O(1) counter |
+| Array partition | O(n log n) | Python sort may use O(n) |
+| Climbing stairs II | O(n) | O(n) |
+| Longest common substring | O(nm) | O(nm) |
 
 ## Run individual examples
 
