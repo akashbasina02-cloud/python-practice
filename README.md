@@ -16,6 +16,16 @@ A practice archive of standalone exercises and online-judge-style solution snipp
 | Graphs and trees | [Find Center of Star Graph](Find%20Center%20of%20Star%20Graph), [Binary Tree Preorder Traversal](Binary%20Tree%20Preorder%20Traversal.), [Shortest Path from Source to Destination](Shortest%20Path%20from%20Source%20to%20Destination) |
 | Dynamic programming | [Climbing Stairs II](Climbing%20Stairs%20II), [Longest Common Substring](Longest%20Common%20Substring) |
 
+## Reproducible validation
+
+```bash
+python3 verify_practice.py
+```
+
+The standard-library test runner exercises seven existing files without renaming or modifying them: greeting, parity, primes, lowercase vowel counting, reverse words, majority element, and star graph center. It runs standalone programs as subprocesses, then supplies the expected judge context for the three class snippets. Tests include boundary and negative inputs where applicable, and cover only each exercise's intended input contract.
+
+The seven test groups were run against the original checked-in exercises. This is a representative smoke check, not a claim that the full 403-file archive is correct. No packages or account credentials are needed.
+
 ## Run individual examples
 
 In the repository folder with Python 3 installed:
