@@ -1,5 +1,10 @@
 # Python Practice
 
+<p align="center"><a href="#reproducible-validation"><img src="readme-overview.svg" width="100%" alt="PYTHON PRACTICE: 403 Learning files; 07 Tested files; 07 Test groups"/></a></p>
+
+[![Try: Quick start](https://img.shields.io/badge/Try-Quick%20start-16A085?style=for-the-badge)](#reproducible-validation) [![Inspect: View validation](https://img.shields.io/badge/Inspect-View%20validation-7C3AED?style=for-the-badge)](verify_practice.py) [![CI: Verified run](https://img.shields.io/badge/CI-Verified%20run-DB2777?style=for-the-badge)](https://github.com/akashbasina02-cloud/python-practice/actions/runs/53114659350)
+
+
 **403 learning files · Python 3 · Problem solving and data structures**
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](Hello.py) [![Practice](https://img.shields.io/badge/Focus-Algorithms-8B5CF6?style=for-the-badge)](#learning-map)
