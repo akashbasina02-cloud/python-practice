@@ -1,6 +1,6 @@
 # Complete exercise index
 
-A filename-based navigation inventory. Only the explicitly marked subset was exercised by the automated harness. This is not a solved-problem count, topic classification, or proof that the other programs compile.
+A filename-based navigation inventory. Only the explicitly marked subset was exercised by the automated harness; five new standalone files have separately verified local self-checks. This is not a solved-problem count, topic classification, or proof that the other programs compile.
 
 [Run verification](verify_practice.py) · [Main README](README.md)
 
@@ -22,6 +22,14 @@ A filename-based navigation inventory. Only the explicitly marked subset was exe
 | [Array Partition](Array%20Partition) | Representative valid-input checks |
 | [Climbing Stairs II](Climbing%20Stairs%20II) | Representative valid-input checks |
 | [Longest Common Substring](Longest%20Common%20Substring) | Representative valid-input checks |
+
+## New standalone exercises (locally checked)
+
+- [Disjoint Set Connectivity](Disjoint_Set_Connectivity.py)
+- [Merge Intervals](Merge_Intervals.py)
+- [Minimum Coin Change](Minimum_Coin_Change.py)
+- [Sliding Window Maximum](Sliding_Window_Maximum.py)
+- [Topological Sort](Topological_Sort.py)
 
 ## Alphabetical index
 
@@ -152,6 +160,7 @@ A filename-based navigation inventory. Only the explicitly marked subset was exe
 - [Dice Play](Dice%20Play)
 - [Difference Pairs](Difference%20Pairs)
 - [Digit Sum Parities](Digit%20Sum%20Parities)
+- [Disjoint Set Connectivity](Disjoint_Set_Connectivity.py)
 - [Ditto](Ditto)
 - [Divisible with 9](Divisible%20with%209)
 - [Diwali Discount](Diwali%20Discount)
@@ -303,12 +312,14 @@ A filename-based navigation inventory. Only the explicitly marked subset was exe
 - [Maximum Word Length](Maximum%20Word%20Length)
 - [Median Finder for Two Sorted Arrays](Median%20Finder%20for%20Two%20Sorted%20Arrays)
 - [Menu Driven (Advanced Practice)](Menu%20Driven%20%28Advanced%20Practice%29)
+- [Merge Intervals](Merge_Intervals.py)
 - [Messi vs Ronaldo](Messi%20vs%20Ronaldo)
 - [Min Flips for Alternate](Min%20Flips%20for%20Alternate)
 - [Minimize Max Min Diff with Subarray Removal](Minimize%20Max%20Min%20Diff%20with%20Subarray%20Removal)
 - [Minimize the Heights](Minimize%20the%20Heights)
 - [Minimum Absolute Difference of a Number and its Closest Prime](Minimum%20Absolute%20Difference%20of%20a%20Number%20and%20its%20Closest%20Prime)
 - [Minimum Attendance Requirement](Minimum%20Attendance%20Requirement)
+- [Minimum Coin Change](Minimum_Coin_Change.py)
 - [Minimum Days](Minimum%20Days)
 - [Minimum Deques to Sort Array](Minimum%20Deques%20to%20Sort%20Array)
 - [Minimum Edges Between Two Vertices](Minimum%20Edges%20Between%20Two%20Vertices)
@@ -412,6 +423,7 @@ A filename-based navigation inventory. Only the explicitly marked subset was exe
 - [Shortest Path from Source to Destination](Shortest%20Path%20from%20Source%20to%20Destination)
 - [Simple Calculator](Simple%20Calculator)
 - [Simple Interest](Simple%20Interest)
+- [Sliding Window Maximum](Sliding_Window_Maximum.py)
 - [Slow Solution](Slow%20Solution)
 - [Slow Start](Slow%20Start)
 - [Small GCD Sort](Small%20GCD%20Sort)
@@ -459,6 +471,7 @@ A filename-based navigation inventory. Only the explicitly marked subset was exe
 - [Time Penalty](Time%20Penalty)
 - [Toggle Light Bulbs](Toggle%20Light%20Bulbs)
 - [Too Much Homework!](Too%20Much%20Homework%21)
+- [Topological Sort](Topological_Sort.py)
 - [Tour Plan](Tour%20Plan)
 - [Traffic Signal Color](Traffic%20Signal%20Color)
 - [Triangle Valid or Not](Triangle%20Valid%20or%20Not)
